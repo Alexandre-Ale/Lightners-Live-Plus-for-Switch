@@ -1,0 +1,5 @@
+{
+  "lib": "godot_midi.switch.arm64",
+  "entry_symbol": "godotmidi_library_init",
+  "gdextension_path": "libgodot://godot_midi.switch.arm64"
+}

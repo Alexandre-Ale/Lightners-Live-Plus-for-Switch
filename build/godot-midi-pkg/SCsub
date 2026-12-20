@@ -1,0 +1,60 @@
+#!/usr/bin/env python
+# Builds nlaha/godot-midi (with its godot-cpp submodule) as a static aarch64
+# archive for Switch homebrew, so static-gdext can link it into the runtime.
+Import("env")
+
+import glob
+import os
+import sys
+
+pkg_dir = Dir(".").abspath
+src_root = os.environ.get("GODOT_MIDI_SRC", "/work/godot-midi")
+cpp_dir = os.path.join(src_root, "godot-cpp")
+gen_dir = os.path.join(env["BUILD_DIR"], "sources", "godot-midi-gen")
+
+# generate godot-cpp bindings once
+if not os.path.exists(os.path.join(gen_dir, "gen", "src")):
+  sys.path.insert(0, cpp_dir)
+  import binding_generator
+  binding_generator.generate_bindings(
+    os.path.join(cpp_dir, "gdextension", "extension_api.json"),
+    False, "64", "single", gen_dir)
+  sys.path.pop(0)
+
+menv = env.Clone()
+menv.Append(CPPPATH=[
+  os.path.join(cpp_dir, "include"),
+  os.path.join(cpp_dir, "gdextension"),
+  os.path.join(gen_dir, "gen", "include"),
+  os.path.join(src_root, "extension", "src"),
+])
+menv.Append(CPPDEFINES=["GDEXTENSION", "THREADS_ENABLED", "NDEBUG"])
+menv.Append(CCFLAGS=["-O2", "-fno-exceptions", "-fvisibility=hidden"])
+menv.Append(CXXFLAGS=["-std=c++17"])
+
+sources = []
+sources += glob.glob(os.path.join(cpp_dir, "src", "**", "*.cpp"), recursive=True)
+sources += glob.glob(os.path.join(gen_dir, "gen", "src", "**", "*.cpp"), recursive=True)
+sources += glob.glob(os.path.join(src_root, "extension", "src", "*.cpp"))
+
+obj_dir = os.path.join(env["BUILD_DIR"], "obj", "godot-midi")
+objs = []
+for s in sources:
+  rel = os.path.relpath(s, "/").replace(os.sep, "_")
+  objs.append(menv.Object(os.path.join(obj_dir, rel + ".o"), s))
+
+lib_out = os.path.join(env["BUILD_DIR"], "obj", "godot-midi", "libgodot_midi_raw.a")
+lib = menv.StaticLibrary(lib_out, objs)
+
+def package(target, source, env):
+  env.PackageExtension(
+    pkg_dir=pkg_dir,
+    pkg_name="godot_midi",
+    out_name="godot_midi.switch.arm64",
+    sub_dir="godot_midi",
+    built_a_path=str(source[0]),
+  )
+
+out_target = os.path.join(env["BUILD_DIR"], "godot_midi", "libgodot_midi.switch.arm64.a")
+cmd = menv.Command(out_target, lib, package)
+menv.Default(cmd)
