@@ -8,9 +8,7 @@
   Port homebrew não oficial de <a href="https://ezioeagle.itch.io/lightners-live-plus"><b>Deltarune: Lightners Live Plus</b></a> (por <b>EzioEagle</b>) para o Nintendo Switch.
 </p>
 
-> [!IMPORTANT]
-> **Os arquivos do jogo não vêm aqui.** A release traz só o motor (Godot) compilado para o Switch. Você precisa baixar o jogo de graça na [página oficial do itch.io](https://ezioeagle.itch.io/lightners-live-plus) e copiar o arquivo `.pck` dele para o cartão SD.
->
+> [!IMPORTANT] 
 > Este é um projeto de fã, sem ligação com EzioEagle, Toby Fox, a equipe de DELTARUNE ou a Nintendo.
 
 *English summary at the [end of this page](#english).*
@@ -190,8 +188,6 @@ As licenças de todo o código de terceiros estão em [THIRD_PARTY_NOTICES.md](T
 Unofficial homebrew port of <a href="https://ezioeagle.itch.io/lightners-live-plus"><b>Deltarune: Lightners Live Plus</b></a> (by <b>EzioEagle</b>) for the Nintendo Switch.
 
 > [!IMPORTANT]
-> **The game files are not included.** The release contains only the engine (Godot) built for the Switch. You need to download the game for free from the [official itch.io page](https://ezioeagle.itch.io/lightners-live-plus) and copy its `.pck` file to your SD card.
->
 > This is a fan project, not affiliated with EzioEagle, Toby Fox, the DELTARUNE team or Nintendo.
 
 ## What works
