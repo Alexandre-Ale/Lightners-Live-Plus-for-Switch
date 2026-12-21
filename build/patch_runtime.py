@@ -4,9 +4,9 @@
 1. Release template built with -O2 instead of -Os (speed over size).
 2. CPU boost watchdog: when a main-loop iteration runs long (scene/resource
    loading), switch to ApmCpuBoostMode_FastLoad (1785 MHz) until loading ends.
-3. Overlay pack: after the main pack is mounted, mount "<name>.switch.pck"
-   (Switch button prompts + precomputed chart hashes) only if the main pack's
-   res://GlobalVariables.gd matches the MD5 in "<name>.switch.md5".
+3. llp_port.cpp: after Main::setup2(), builds "<name>.switch.pck" on the console from the
+   user's own game pack (Switch button prompts, script patches, chart hash table) and mounts it.
+   Rebuilt automatically when the game pack changes. Run gen_port_data.py first.
 
 Idempotent: running it twice changes nothing the second time.
 Usage: python3 patch_runtime.py /work/godot-platform-switch
@@ -94,44 +94,28 @@ edit(ov / "os_switch.cpp",
 	llp_wd.join();
 	TRACE("Main loop exited, finalizing MainLoop.");''')
 
-# 3. Overlay pack after the main pack is mounted
-edit(ov / "godot_switch.cpp",
-     '#include "os_switch.h"',
-     '''#include "os_switch.h"
+# 3. Switch port glue (llp_port.cpp): builds/mounts "<name>.switch.pck" between setup2 and start
+import shutil
+here = Path(__file__).resolve().parent
+shutil.copy(here / "runtime" / "llp_port.cpp", ov / "llp_port.cpp")
+shutil.copy(here / "runtime" / "llp_port_data.gen.h", ov / "llp_port_data.gen.h")
 
-// LLP-SWITCH-PATCH: optional overlay pack next to the .nro
-#include "core/io/file_access.h"
-#include "core/io/file_access_pack.h"
-
-static void llp_mount_overlay(const char *p_argv0) {
-	String exe = String::utf8(p_argv0 ? p_argv0 : "");
-	if (exe.is_empty()) {
-		return;
-	}
-	if (!exe.begins_with("sdmc:")) {
-		exe = exe.begins_with("/") ? "sdmc:" + exe : "sdmc:/switch/" + exe;
-	}
-	const String base = exe.get_basename();
-	const String overlay = base + ".switch.pck";
-	const String md5_file = base + ".switch.md5";
-	if (!FileAccess::exists(overlay) || !FileAccess::exists(md5_file)) {
-		return;
-	}
-	const String want = FileAccess::get_file_as_string(md5_file).strip_edges();
-	const String have = FileAccess::get_md5("res://GlobalVariables.gd");
-	if (want != have) {
-		print_line(vformat("[Switch port] %s skipped: made for another game version (%s != %s).", overlay, want, have));
-		return;
-	}
-	const Error err = PackedData::get_singleton()->add_pack(overlay, true, 0);
-	print_line(vformat("[Switch port] Overlay %s: %s", overlay, err == OK ? "mounted" : "failed"));
-}''')
+edit(ov / "SCsub",
+     '''  "joypad_switch.cpp",
+]''',
+     '''  "joypad_switch.cpp",
+  "llp_port.cpp",  # LLP-SWITCH-PATCH
+]''')
 
 edit(ov / "godot_switch.cpp",
-     '''		if (err == OK) {
-			err = Main::setup2();''',
-     '''		if (err == OK) {
-			llp_mount_overlay(argv[0]); // LLP-SWITCH-PATCH
-			err = Main::setup2();''')
+     '#include "switch_wrap.h"',
+     '''#include "switch_wrap.h"
+
+void llp_port_setup(const char *p_argv0); // LLP-SWITCH-PATCH (llp_port.cpp)''')
+
+edit(ov / "godot_switch.cpp",
+     '''			int start_ret = Main::start();''',
+     '''			llp_port_setup(argv[0]); // LLP-SWITCH-PATCH
+			int start_ret = Main::start();''')
 
 print("runtime patched")
