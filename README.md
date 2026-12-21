@@ -98,24 +98,12 @@ Se uma atualização mudar demais o código do jogo, o port pula só os ajustes 
 
 ## Atalho na tela inicial (forwarder)
 
-Um *forwarder* é um ícone na tela inicial do Switch que abre o `.nro` direto, sem passar pelo Homebrew Menu. Como roda como um jogo normal, também tem a memória completa.
+Para abrir o jogo direto da tela inicial do Switch, crie um forwarder com o [sphaira](https://github.com/ITotalJustice/sphaira):
 
-> [!CAUTION]
-> Instalar forwarders (NSP) exige **sigpatches** e pode resultar em **banimento** do console se ele ficar online com o sysNAND. O recomendado é usar só no **emuMMC** e com o 90DNS ou Incognito ativado. Faça por sua conta e risco.
+1. Abra o sphaira e vá na lista de homebrews.
+2. Selecione **Lightners Live Plus**, abra as opções e escolha **Install Forwarder**.
 
-**Pelo PC, com o [NTON](https://pypi.org/project/nton/):**
-1. Instale o Python e rode: `pip install nton`
-2. Gere o forwarder apontando para o `.nro` (use o caminho do `.nro` no seu PC, numa cópia da pasta com a mesma estrutura do SD):
-   ```
-   nton build "D:/switch/LightnersLivePlus/LightnersLivePlus.nro"
-   ```
-   Siga as instruções da [documentação do NTON](https://pypi.org/project/nton/) para nome, ícone e chaves (`prod.keys`, extraídas do **seu** console com o Lockpick_RCM).
-3. Copie o `.nsp` gerado para o SD e instale com o seu instalador de NSP (DBI, Goldleaf, etc.).
-
-**Direto no Switch, com o [switch-nsp-forwarder](https://gamebrew.org/wiki/Switch-NSP-Forwarder):** é um homebrew que gera o forwarder no próprio console. Abra ele, escolha `sdmc:/switch/LightnersLivePlus/LightnersLivePlus.nro` e instale o NSP gerado.
-
-> [!NOTE]
-> O forwarder aponta para o caminho exato do `.nro` no cartão. Se você mudar a pasta de lugar ou de nome, gere o forwarder de novo.
+Pronto: o ícone aparece na tela inicial. O forwarder aponta para `sdmc:/switch/LightnersLivePlus/LightnersLivePlus.nro`, então não mude a pasta de lugar depois de criá-lo.
 
 ---
 
@@ -291,24 +279,12 @@ If an update changes the game's code too much, the port skips only the speed twe
 
 ## Home screen shortcut (forwarder)
 
-A *forwarder* is an icon on the Switch home screen that opens the `.nro` directly, without going through the Homebrew Menu. Since it runs like a regular game, it also gets full memory.
+To launch the game straight from the Switch home screen, create a forwarder with [sphaira](https://github.com/ITotalJustice/sphaira):
 
-> [!CAUTION]
-> Installing forwarders (NSP) requires **sigpatches** and can get your console **banned** if it goes online on sysNAND. It's recommended to use it only on **emuMMC** with 90DNS or Incognito enabled. Do it at your own risk.
+1. Open sphaira and go to the homebrew list.
+2. Select **Lightners Live Plus**, open the options and choose **Install Forwarder**.
 
-**On PC, with [NTON](https://pypi.org/project/nton/):**
-1. Install Python and run: `pip install nton`
-2. Build the forwarder pointing to the `.nro` (use the `.nro` path on your PC, in a copy of the folder with the same structure as the SD card):
-   ```
-   nton build "D:/switch/LightnersLivePlus/LightnersLivePlus.nro"
-   ```
-   Follow the [NTON documentation](https://pypi.org/project/nton/) for the name, icon and keys (`prod.keys`, dumped from **your** console with Lockpick_RCM).
-3. Copy the generated `.nsp` to the SD card and install it with your NSP installer (DBI, Goldleaf, etc.).
-
-**On the Switch itself, with [switch-nsp-forwarder](https://gamebrew.org/wiki/Switch-NSP-Forwarder):** a homebrew app that builds the forwarder on the console. Open it, choose `sdmc:/switch/LightnersLivePlus/LightnersLivePlus.nro` and install the generated NSP.
-
-> [!NOTE]
-> The forwarder points to the exact path of the `.nro` on the SD card. If you move or rename the folder, build the forwarder again.
+Done: the icon shows up on the home screen. The forwarder points to `sdmc:/switch/LightnersLivePlus/LightnersLivePlus.nro`, so don't move the folder after creating it.
 
 ---
 
