@@ -8,12 +8,16 @@
   Port homebrew não oficial de <a href="https://ezioeagle.itch.io/lightners-live-plus"><b>Deltarune: Lightners Live Plus</b></a> (por <b>EzioEagle</b>) para o Nintendo Switch.
 </p>
 
-> [!IMPORTANT] 
+> [!IMPORTANT]
+> **Os arquivos do jogo não vêm aqui.** A release traz só o motor (Godot) compilado para o Switch. Você precisa baixar o jogo de graça na [página oficial do itch.io](https://ezioeagle.itch.io/lightners-live-plus) e copiar o arquivo `.pck` dele para o cartão SD.
+>
 > Este é um projeto de fã, sem ligação com EzioEagle, Toby Fox, a equipe de DELTARUNE ou a Nintendo.
 
-*English summary at the [end of this page](#english).*
+**🇧🇷 Português** · [🇺🇸 English](#english)
 
 ---
+
+# Português
 
 ## O que funciona
 
@@ -22,8 +26,9 @@
 - Controles do Switch (portátil, Joy-Con e Pro Controller), com **ícones de botão do Switch** no lugar dos de Xbox.
 - **Mapas e skins customizados** (mods), lidos da pasta do jogo no cartão SD.
 - Carregamento otimizado para o processador do Switch.
+- **Aviso de versão nova** do jogo ao abrir, com instruções de como atualizar.
 
-Testado na versão **V1.7.1.2** do jogo.
+Testado na versão **V1.7.1.2** do jogo. Versões mais novas também devem funcionar: veja [Atualizar o jogo](#atualizar-o-jogo).
 
 ---
 
@@ -34,7 +39,7 @@ Testado na versão **V1.7.1.2** do jogo.
 ### 1. Baixe as duas coisas
 
 1. **O port:** na aba [Releases](../../releases), baixe `LightnersLivePlus-Switch.zip`.
-2. **O jogo:** em [ezioeagle.itch.io/lightners-live-plus](https://ezioeagle.itch.io/lightners-live-plus), baixe a versão de **Windows** (**V1.7.1.2**) e extraia.
+2. **O jogo:** em [ezioeagle.itch.io/lightners-live-plus](https://ezioeagle.itch.io/lightners-live-plus), baixe a versão de **Windows** e extraia.
 
 ### 2. Monte a pasta
 
@@ -43,8 +48,6 @@ Testado na versão **V1.7.1.2** do jogo.
    switch/
    └── LightnersLivePlus/
        ├── LightnersLivePlus.nro
-       ├── LightnersLivePlus.switch.pck
-       ├── LightnersLivePlus.switch.md5
        └── args.txt
    ```
 2. Da pasta do jogo que você baixou, copie o arquivo **`Deltarune Lightners Live Plus.pck`** para dentro de `switch/LightnersLivePlus/`.
@@ -57,8 +60,6 @@ switch/
 └── LightnersLivePlus/
     ├── LightnersLivePlus.nro
     ├── LightnersLivePlus.pck          <- o jogo, renomeado
-    ├── LightnersLivePlus.switch.pck
-    ├── LightnersLivePlus.switch.md5
     ├── args.txt
     ├── Custom Maps/
     └── Custom Skins/
@@ -75,7 +76,23 @@ Abra o Homebrew Menu **em modo de jogo completo**: segure **R** e abra qualquer 
 > [!WARNING]
 > **Não abra pelo Álbum.** Ali o homebrew tem pouca memória e o jogo não roda.
 
-A **primeira abertura demora** (cerca de 1 minuto de tela preta depois do logo do Godot), porque os shaders são compilados e salvos no cartão. As próximas são bem mais rápidas.
+A **primeira abertura demora** (cerca de 1 minuto de tela preta depois do logo do Godot). Nela o port monta os ajustes do Switch a partir do seu jogo (o arquivo `LightnersLivePlus.switch.pck` que aparece na pasta) e compila os shaders. As próximas aberturas são bem mais rápidas.
+
+---
+
+<a id="atualizar-o-jogo"></a>
+## Atualizar o jogo
+
+Se o Switch estiver conectado à internet, o port avisa ao abrir o jogo quando sai uma versão nova. Uma mensagem aparece no topo da tela por alguns segundos, com a versão nova, a versão instalada e o endereço para baixar. Para isso, ele lê o feed do devlog do jogo no itch.io; não envia nenhum dado seu. Sem internet, ou se o itch.io não responder, nada aparece e o jogo segue normal. Para desligar o aviso, tire o `#` da linha `# --llp-no-update-check` no `args.txt`.
+
+Quando o EzioEagle lançar uma versão nova:
+1. Baixe a versão nova no itch.io.
+2. No cartão SD, substitua o `LightnersLivePlus.pck` pelo `.pck` novo (renomeado do mesmo jeito).
+3. Se quiser, atualize também as pastas `Custom Maps` e `Custom Skins`.
+
+Pronto. Na próxima abertura, o port percebe que o jogo mudou e monta de novo os ajustes do Switch, mantendo os **ícones de botão do Switch**. Os charts que mudaram na atualização têm o hash calculado uma vez no console, então essa primeira abertura demora um pouco mais. Seus saves e recordes continuam na pasta `data`.
+
+Se uma atualização mudar demais o código do jogo, o port pula só os ajustes de velocidade (o jogo carrega mais devagar), mas os ícones do Switch continuam. Se isso acontecer, abra uma issue.
 
 ---
 
@@ -134,7 +151,7 @@ Copie cada mapa (uma pasta com `.mid`, `.ogg`/`.mp3`, `.png` e `.txt`) para `Cus
 |---|---|
 | Tela preta por muito tempo na primeira vez | É normal (shaders). Espere uns 2 minutos. |
 | Erro ou fecha sozinho ao abrir | Confira se o `.pck` foi renomeado para `LightnersLivePlus.pck` e está na mesma pasta do `.nro`. Abra pelo modo de jogo completo, não pelo Álbum. |
-| Ícones de Xbox e carregamento lento | Sua versão do jogo é diferente da V1.7.1.2. O jogo funciona, mas sem os ajustes do Switch. |
+| Ícones de Xbox | Confira se o arquivo `LightnersLivePlus.switch.pck` foi criado na pasta. Se não, apague o `LightnersLivePlus.switch.md5` e abra o jogo de novo. Se continuar, use a versão DEBUG e abra uma issue com o `godot_log.txt`. |
 | Erro no PC do café | Falta a pasta `Custom Maps`. |
 | Quero um log de erros | Use a versão `LightnersLivePlus-Switch-DEBUG.zip` da release. Ela grava o `godot_log.txt` na pasta do jogo. |
 
@@ -147,11 +164,14 @@ Copie cada mapa (uma pasta com `.mid`, `.ogg`/`.mp3`, `.png` e `.txt`) para `Cus
 - **Ajustes no runtime** (`build/patch_runtime.py`):
   - compilação com `-O2`;
   - modo de CPU turbo (1785 MHz) durante os carregamentos;
-  - carregamento do `LightnersLivePlus.switch.pck` por cima do jogo, só se a versão do jogo bater (o MD5 do `GlobalVariables.gd` é comparado com o `.switch.md5`).
-- **O `.switch.pck`** (gerado por `build/build_overlay.py`) contém:
-  - uma tabela com os hashes dos 167 charts, calculados no PC com a mesma função do jogo, para o Switch não ler 30 MB de MIDI ao abrir o menu;
-  - um cache dos hashes dos mapas customizados, salvo no cartão SD;
-  - os ícones de botão do Switch, redesenhados a partir do pixel art de Xbox do próprio jogo.
+  - `build/runtime/llp_port.cpp`: monta o `LightnersLivePlus.switch.pck` **no próprio console**, a partir do `.pck` do usuário, e o carrega por cima do jogo. Ele é refeito sozinho sempre que o `.pck` muda (atualização do jogo).
+- **O `.switch.pck`** contém:
+  - os ícones de botão do Switch, redesenhados a partir do pixel art de Xbox do próprio jogo;
+  - pequenos patches em `GlobalVariables.gd` e `menu.gd`. Como o código do jogo é ofuscado e os nomes podem mudar a cada versão, os trechos são encontrados por expressões regulares (`build/port_patches.py`);
+  - uma tabela com os hashes dos charts, calculados no PC com a mesma função do jogo, para o Switch não ler 30 MB de MIDI ao abrir o menu. Cada hash só é usado se o MD5 do chart for o mesmo da V1.7.1.2; charts novos ou alterados são calculados uma vez no console e guardados num cache no cartão SD;
+  - um cache dos hashes dos mapas customizados, também salvo no cartão SD;
+  - `update_check.gd` (`build/runtime/update_check.gd`), registrado como autoload: compara a versão gravada nos scripts do jogo com a do post mais recente do devlog e mostra o aviso.
+- Nenhum arquivo do jogo vai na release: tudo é gerado a partir da cópia do próprio usuário.
 - A pasta [`build/`](build) tem todos os scripts usados. Veja [`build/README.md`](build/README.md).
 
 ---
@@ -188,6 +208,8 @@ As licenças de todo o código de terceiros estão em [THIRD_PARTY_NOTICES.md](T
 Unofficial homebrew port of <a href="https://ezioeagle.itch.io/lightners-live-plus"><b>Deltarune: Lightners Live Plus</b></a> (by <b>EzioEagle</b>) for the Nintendo Switch.
 
 > [!IMPORTANT]
+> **The game files are not included.** The release contains only the engine (Godot) built for the Switch. You need to download the game for free from the [official itch.io page](https://ezioeagle.itch.io/lightners-live-plus) and copy its `.pck` file to your SD card.
+>
 > This is a fan project, not affiliated with EzioEagle, Toby Fox, the DELTARUNE team or Nintendo.
 
 ## What works
@@ -197,8 +219,9 @@ Unofficial homebrew port of <a href="https://ezioeagle.itch.io/lightners-live-pl
 - Switch controls (handheld, Joy-Con and Pro Controller), with **Switch button prompts** instead of the Xbox ones.
 - **Custom maps and skins** (mods), read from the game folder on the SD card.
 - Loading optimized for the Switch's CPU.
+- **New version notice** at launch, with instructions on how to update.
 
-Tested with game version **V1.7.1.2**.
+Tested with game version **V1.7.1.2**. Newer versions should work too: see [Updating the game](#updating-the-game).
 
 ---
 
@@ -209,7 +232,7 @@ Tested with game version **V1.7.1.2**.
 ### 1. Download two things
 
 1. **The port:** from the [Releases](../../releases) tab, download `LightnersLivePlus-Switch.zip`.
-2. **The game:** from [ezioeagle.itch.io/lightners-live-plus](https://ezioeagle.itch.io/lightners-live-plus), download the **Windows** version (**V1.7.1.2**) and extract it.
+2. **The game:** from [ezioeagle.itch.io/lightners-live-plus](https://ezioeagle.itch.io/lightners-live-plus), download the **Windows** version and extract it.
 
 ### 2. Set up the folder
 
@@ -218,8 +241,6 @@ Tested with game version **V1.7.1.2**.
    switch/
    └── LightnersLivePlus/
        ├── LightnersLivePlus.nro
-       ├── LightnersLivePlus.switch.pck
-       ├── LightnersLivePlus.switch.md5
        └── args.txt
    ```
 2. From the game folder you downloaded, copy **`Deltarune Lightners Live Plus.pck`** into `switch/LightnersLivePlus/`.
@@ -232,8 +253,6 @@ switch/
 └── LightnersLivePlus/
     ├── LightnersLivePlus.nro
     ├── LightnersLivePlus.pck          <- the game, renamed
-    ├── LightnersLivePlus.switch.pck
-    ├── LightnersLivePlus.switch.md5
     ├── args.txt
     ├── Custom Maps/
     └── Custom Skins/
@@ -250,7 +269,23 @@ Open the Homebrew Menu **in title-override mode**: hold **R** while opening any 
 > [!WARNING]
 > **Don't launch it from the Album.** Homebrew has little memory there and the game won't run.
 
-The **first launch takes a while** (about a minute of black screen after the Godot logo), because shaders are compiled and saved to the SD card. Later launches are much faster.
+The **first launch takes a while** (about a minute of black screen after the Godot logo). The port builds the Switch tweaks from your game (the `LightnersLivePlus.switch.pck` file that shows up in the folder) and compiles the shaders. Later launches are much faster.
+
+---
+
+<a id="updating-the-game"></a>
+## Updating the game
+
+If the Switch is online, the port tells you at launch when a new version is out. A message shows at the top of the screen for a few seconds, with the new version, the installed version and where to download it. It reads the game's itch.io devlog feed and sends none of your data. Offline, or if itch.io doesn't answer, nothing shows and the game runs normally. To turn the notice off, remove the `#` from the `# --llp-no-update-check` line in `args.txt`.
+
+When EzioEagle releases a new version:
+1. Download the new version from itch.io.
+2. On the SD card, replace `LightnersLivePlus.pck` with the new `.pck` (renamed the same way).
+3. Optionally, update the `Custom Maps` and `Custom Skins` folders too.
+
+That's it. On the next launch, the port notices the game changed and rebuilds the Switch tweaks, keeping the **Switch button prompts**. Charts changed by the update are hashed once on the console, so that first launch takes a bit longer. Your saves and high scores stay in the `data` folder.
+
+If an update changes the game's code too much, the port skips only the speed tweaks (the game loads slower), but the Switch prompts stay. If that happens, please open an issue.
 
 ---
 
@@ -309,7 +344,7 @@ Copy each map (a folder with `.mid`, `.ogg`/`.mp3`, `.png` and `.txt`) into `Cus
 |---|---|
 | Long black screen on the first launch | That's normal (shaders). Wait about 2 minutes. |
 | Error or crash on launch | Check that the `.pck` was renamed to `LightnersLivePlus.pck` and sits in the same folder as the `.nro`. Launch in title-override mode, not from the Album. |
-| Xbox prompts and slow loading | Your game version is not V1.7.1.2. The game works, but without the Switch tweaks. |
+| Xbox prompts | Check that `LightnersLivePlus.switch.pck` was created in the folder. If not, delete `LightnersLivePlus.switch.md5` and launch the game again. If it persists, use the DEBUG build and open an issue with `godot_log.txt`. |
 | Error on the café PC | The `Custom Maps` folder is missing. |
 | I want an error log | Use `LightnersLivePlus-Switch-DEBUG.zip` from the release. It writes `godot_log.txt` to the game folder. |
 
@@ -322,11 +357,14 @@ Copy each map (a folder with `.mid`, `.ogg`/`.mp3`, `.png` and `.txt`) into `Cus
 - **Runtime tweaks** (`build/patch_runtime.py`):
   - built with `-O2`;
   - CPU boost mode (1785 MHz) while loading;
-  - mounts `LightnersLivePlus.switch.pck` on top of the game, only if the game version matches (the MD5 of `GlobalVariables.gd` is checked against `.switch.md5`).
-- **The `.switch.pck`** (generated by `build/build_overlay.py`) contains:
-  - a table with the hashes of the 167 charts, computed on PC with the game's own function, so the Switch doesn't read 30 MB of MIDI when opening the menu;
-  - a cache for custom map hashes, saved to the SD card;
-  - Switch button prompts, redrawn from the game's own Xbox pixel art.
+  - `build/runtime/llp_port.cpp`: builds `LightnersLivePlus.switch.pck` **on the console itself**, from the user's `.pck`, and mounts it on top of the game. It is rebuilt automatically whenever the `.pck` changes (game update).
+- **The `.switch.pck`** contains:
+  - Switch button prompts, redrawn from the game's own Xbox pixel art;
+  - small patches to `GlobalVariables.gd` and `menu.gd`. Since the game's code is obfuscated and names may change between versions, the patch sites are found with regular expressions (`build/port_patches.py`);
+  - a table with the chart hashes, computed on PC with the game's own function, so the Switch doesn't read 30 MB of MIDI when opening the menu. Each hash is only used if the chart's MD5 matches V1.7.1.2; new or changed charts are hashed once on the console and cached on the SD card;
+  - a cache for custom map hashes, also saved to the SD card;
+  - `update_check.gd` (`build/runtime/update_check.gd`), registered as an autoload: compares the version stored in the game's scripts with the latest devlog post and shows the notice.
+- No game files ship in the release: everything is generated from the user's own copy.
 - The [`build/`](build) folder has every script used. See [`build/README.md`](build/README.md).
 
 ---
